@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d0b">
+  <meta name="description" content="Planejador pessoal de estudos de cibersegurança e hacking ético em 11 semanas.">
+  <title>Roadmap Cyber: férias 2026/27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="#topo" aria-label="Roadmap Cyber, início"><span aria-hidden="true">[ ]</span> CYBER<span class="brand-muted">/ROADMAP</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#hoje">Hoje</a><a href="#linha-do-tempo">Linha do tempo</a><a href="#semanas">Semanas</a><a href="#biblioteca">Biblioteca</a><a href="#rotina">Rotina</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema">◐ <span>Tema</span></button>
+  </header>
+  <main id="conteudo">
+    <section class="hero section-wrap" id="topo" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">~/roadmap/cybersecurity</p>
+        <h1 id="hero-title">Roadmap Cyber:<br><span>férias 2026/27</span><i class="cursor" aria-hidden="true">_</i></h1>
+        <p class="tagline" id="tagline"></p>
+        <p class="hero-dates" id="hero-dates"></p>
+      </div>
+      <div class="terminal" aria-label="Painel de status">
+        <div class="terminal-bar"><span></span><span></span><span></span><small>STATUS — LOCAL</small></div>
+        <div id="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="hoje" aria-labelledby="today-heading">
+      <div class="section-heading"><div><p class="eyebrow">// ponto de partida</p><h2 id="today-heading">$ Hoje</h2></div><span id="today-date" class="mono muted"></span></div>
+      <div id="today-panel" class="today-panel"></div>
+    </section>
+
+    <section class="section-wrap" id="linha-do-tempo" aria-labelledby="timeline-heading">
+      <div class="section-heading"><div><p class="eyebrow">// 5 fases · 11 semanas</p><h2 id="timeline-heading">$ Linha do tempo</h2></div><div class="legend"><span><i class="legend-dot current"></i> atual</span><span><i class="legend-dot light"></i> leve / feriado</span></div></div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <section class="section-wrap" id="semanas" aria-labelledby="weeks-heading">
+      <div class="section-heading"><div><p class="eyebrow">// plano detalhado</p><h2 id="weeks-heading">$ Semanas</h2></div><span id="overall-progress" class="mono muted" aria-live="polite"></span></div>
+      <form class="filters" id="week-filters" aria-label="Filtros das tarefas">
+        <label>Trilha<select id="track-filter"><option value="">Todas</option><option>geral</option><option>setup</option><option>linux</option><option>redes</option><option>pentest</option><option>web</option><option>cripto</option><option>ctf</option><option>teoria</option></select></label>
+        <label>Tipo<select id="type-filter"><option value="">Todos</option><option>lab</option><option>vídeo</option><option>leitura</option><option>ferramenta</option></select></label>
+        <label class="check-filter"><input type="checkbox" id="hide-optional"> Ocultar opcionais</label>
+      </form>
+      <div id="weeks-list" class="weeks-list"></div>
+    </section>
+
+    <section class="section-wrap" id="biblioteca" aria-labelledby="library-heading">
+      <div class="section-heading"><div><p class="eyebrow">// catálogo gratuito</p><h2 id="library-heading">$ Biblioteca</h2></div><span id="resource-count" class="mono muted"></span></div>
+      <div class="filters library-filters">
+        <label class="search-label">Buscar recurso<input type="search" id="resource-search" placeholder="Nome, tema ou descrição"></label>
+        <label>Tipo<select id="resource-type"><option value="">Todos</option><option>lab</option><option>vídeo</option><option>leitura</option><option>ferramenta</option></select></label>
+        <label>Trilha<select id="resource-track"><option value="">Todas</option><option>geral</option><option>setup</option><option>linux</option><option>redes</option><option>pentest</option><option>web</option><option>cripto</option><option>ctf</option><option>teoria</option></select></label>
+      </div>
+      <div id="resources-list" class="resources-list"></div>
+    </section>
+
+    <section class="section-wrap" id="rotina" aria-labelledby="routine-heading">
+      <div class="section-heading"><div><p class="eyebrow">// ritmo sustentável</p><h2 id="routine-heading">$ Rotina</h2></div></div>
+      <div id="routine-grid" class="routine-grid"></div>
+      <h3 class="subheading">Regras de estudo</h3><ol id="study-rules" class="rules-list"></ol>
+    </section>
+
+    <aside class="ethics section-wrap" aria-labelledby="ethics-heading">
+      <span class="ethics-mark" aria-hidden="true">!</span><div><h2 id="ethics-heading">Aviso ético</h2><p>Pratique somente em ambientes próprios, laboratórios e CTFs que permitam. Acessar sistemas sem autorização é crime.</p></div>
+    </aside>
+  </main>
+  <footer class="site-footer section-wrap">
+    <p>Links conferidos em <span id="checked-date"></span>. Catálogos gratuitos mudam; se algo não abrir, procure o nome do recurso no site oficial.</p>
+    <div class="footer-actions"><button type="button" id="export-button">Exportar progresso (JSON)</button><label class="button-like" for="import-file">Importar progresso</label><input id="import-file" type="file" accept="application/json,.json" hidden><button type="button" id="reset-button">Zerar progresso</button></div>
+    <div id="reset-confirm" class="inline-confirm" hidden><span>Apagar checkboxes, notas, filtros e preferências salvos?</span><button type="button" id="reset-yes">Sim, zerar</button><button type="button" id="reset-no">Cancelar</button></div>
+    <p id="app-message" class="app-message" role="status" aria-live="polite"></p>
+  </footer>
+</body>
+</html>
